@@ -1,0 +1,362 @@
+/* ==========================================================================
+   Theme: follows YouTube's light / dark mode (html[dark])
+   ========================================================================== */
+
+html {
+  --th-bg: #fff;
+  --th-text: #0f0f0f;
+  --th-text-2: #606060;
+  --th-hover: rgba(0, 0, 0, 0.05);
+  --th-border: rgba(0, 0, 0, 0.1);
+  --th-accent: #065fd4;
+  --th-accent-track: rgba(6, 95, 212, 0.4);
+  --th-track: rgba(0, 0, 0, 0.26);
+  --th-knob: #fff;
+  --th-fab: #f2f2f2;
+  --th-fab-hover: #e5e5e5;
+  --th-red: #cc0000;
+  --th-red-hover: #e00000;
+  --th-red-armed: #8b0000;
+}
+
+html[dark] {
+  --th-bg: #282828;
+  --th-text: #f1f1f1;
+  --th-text-2: #aaa;
+  --th-hover: rgba(255, 255, 255, 0.1);
+  --th-border: rgba(255, 255, 255, 0.1);
+  --th-accent: #3ea6ff;
+  --th-accent-track: rgba(62, 166, 255, 0.5);
+  --th-track: rgba(255, 255, 255, 0.3);
+  --th-knob: #f1f1f1;
+  --th-fab: #272727;
+  --th-fab-hover: #3f3f3f;
+}
+
+/* ==========================================================================
+   Hiding (classes set on <html> by hide.js)
+   ========================================================================== */
+
+/* Home feed */
+html.th-hide-home ytd-browse[page-subtype="home"] #contents,
+html.th-hide-home ytd-browse[page-subtype="home"] #header,
+html.th-hide-home ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer {
+  display: none !important;
+}
+
+/* Recommendations on the watch page and inside the player */
+html.th-hide-recs ytd-watch-flexy #related,
+html.th-hide-recs ytd-watch-next-secondary-results-renderer,
+html.th-hide-recs .ytp-endscreen-content,
+html.th-hide-recs .ytp-ce-element {
+  display: none !important;
+}
+
+/* Playlists and mixes in search results */
+html.th-hide-search-lists ytd-search ytd-playlist-renderer,
+html.th-hide-search-lists ytd-search ytd-radio-renderer,
+html.th-hide-search-lists ytd-search yt-lockup-view-model:has(yt-collection-thumbnail-view-model),
+html.th-hide-search-lists ytd-search yt-lockup-view-model:has(.yt-lockup-view-model--collection-stack-2) {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Watch layout (layout.js)
+   ========================================================================== */
+
+/* Wide mode: the empty side column goes away, description + comments fill it */
+html.th-wide ytd-watch-flexy #secondary {
+  display: none !important;
+}
+
+html.th-wide ytd-watch-flexy #columns,
+html.th-wide ytd-watch-flexy #primary {
+  max-width: none !important;
+}
+
+html.th-wide ytd-watch-flexy #primary {
+  width: 100% !important;
+}
+
+/* Live chat takes the full height of the free side column */
+html.th-hide-recs ytd-watch-flexy:not([theater]) #chat:not([collapsed]) {
+  height: calc(100vh - var(--ytd-masthead-height, 56px) - 24px) !important;
+  max-height: none !important;
+}
+
+/* ==========================================================================
+   Shared button base
+   ========================================================================== */
+
+.th-button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.th-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.th-button svg {
+  fill: currentColor;
+  pointer-events: none;
+}
+
+/* Round icon button */
+.th-fab,
+.th-skip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* Pill button */
+.th-burn,
+.th-reset {
+  width: 100%;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+}
+
+/* ==========================================================================
+   Playlist skip button (playlist.js)
+   ========================================================================== */
+
+ytd-playlist-panel-video-renderer {
+  position: relative;
+}
+
+.th-skip {
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  background: var(--th-bg);
+  color: var(--th-text);
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+.th-skip:hover {
+  background: var(--th-fab-hover);
+}
+
+.th-skip svg {
+  width: 20px;
+  height: 20px;
+}
+
+ytd-playlist-panel-video-renderer:hover .th-skip,
+ytd-playlist-panel-video-renderer.th-skipped .th-skip {
+  opacity: 1;
+}
+
+ytd-playlist-panel-video-renderer.th-skipped {
+  opacity: 0.4;
+}
+
+ytd-playlist-panel-video-renderer.th-skipped #video-title {
+  text-decoration: line-through;
+}
+
+/* ==========================================================================
+   Widget (widget.js)
+   ========================================================================== */
+
+#th-widget {
+  position: fixed;
+  top: 8px;
+  right: 16px;
+  z-index: 2147483647;
+  font-family: "Roboto", "Arial", sans-serif;
+  color: var(--th-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Floating button */
+#th-widget .th-fab {
+  width: 40px;
+  height: 40px;
+  background: var(--th-fab);
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+#th-widget .th-fab:hover {
+  background: var(--th-fab-hover);
+}
+
+#th-widget .th-fab svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Docked in the top bar: look like YouTube's own top bar icons */
+#th-widget.th-docked .th-fab {
+  background: transparent;
+  box-shadow: none;
+}
+
+#th-widget.th-docked .th-fab:hover {
+  background: var(--th-hover);
+}
+
+#th-widget.th-dragging .th-fab {
+  cursor: grabbing;
+}
+
+/* Panel: opens toward the side with room (th-open-down / th-align-left) */
+#th-widget .th-panel {
+  position: absolute;
+  right: 0;
+  bottom: 48px;
+  box-sizing: border-box;
+  width: 300px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: 8px 0;
+  border-radius: 12px;
+  background: var(--th-bg);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.1), 0 0 0 1px var(--th-border);
+}
+
+#th-widget.th-open-down .th-panel {
+  top: 48px;
+  bottom: auto;
+}
+
+#th-widget.th-align-left .th-panel {
+  right: auto;
+  left: 0;
+}
+
+#th-widget .th-panel[hidden] {
+  display: none;
+}
+
+#th-widget .th-title {
+  padding: 8px 16px 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+#th-widget .th-section {
+  padding: 4px 0;
+  border-top: 1px solid var(--th-border);
+}
+
+#th-widget .th-section-title {
+  padding: 8px 16px 4px;
+  color: var(--th-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+#th-widget .th-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+  padding: 4px 16px;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+#th-widget .th-option:hover {
+  background: var(--th-hover);
+}
+
+#th-widget .th-option-label {
+  flex: 1;
+}
+
+/* YouTube-style switch: hidden checkbox + track with a knob */
+#th-widget .th-switch-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#th-widget .th-switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--th-track);
+  transition: background 0.15s;
+}
+
+#th-widget .th-switch::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--th-knob);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s, background 0.15s;
+}
+
+#th-widget .th-switch-input:checked + .th-switch {
+  background: var(--th-accent-track);
+}
+
+#th-widget .th-switch-input:checked + .th-switch::after {
+  background: var(--th-accent);
+  transform: translateX(20px);
+}
+
+#th-widget .th-switch-input:focus-visible + .th-switch {
+  outline: 2px solid var(--th-accent);
+  outline-offset: 4px;
+}
+
+/* Footer buttons */
+#th-widget .th-footer {
+  padding: 12px 16px 8px;
+  border-top: 1px solid var(--th-border);
+}
+
+#th-widget .th-burn {
+  background: var(--th-red);
+  color: #fff;
+}
+
+#th-widget .th-burn:hover {
+  background: var(--th-red-hover);
+}
+
+#th-widget .th-burn.th-armed {
+  background: var(--th-red-armed);
+}
+
+#th-widget .th-reset {
+  margin-top: 8px;
+  color: var(--th-accent);
+}
+
+#th-widget .th-reset:hover {
+  background: var(--th-hover);
+}
