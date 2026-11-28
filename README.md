@@ -11,6 +11,9 @@ Use YouTube without the algorithm
 ## Changelog
 
 ### Proposed release
+TBD
+
+### Released
 
 - 0.2.0
   - Add widget with quick toggles
@@ -19,9 +22,6 @@ Use YouTube without the algorithm
   - Add search playlists hider
   - Add radio / playlist stripping and autoplay off
   - Add skip videos in a playlist
-
-### Released
-
 - 0.1.2
   - Fix channel page videos 
   - Fix category header width
