@@ -1,8 +1,8 @@
 # Tube-hider
 
-A simple addon that removes the youtube's frontpage content
+Use YouTube without the algorithm
 
-> This is not a ad blocker
+> This is not an ad blocker
 
 ## Available For
 
@@ -12,7 +12,13 @@ A simple addon that removes the youtube's frontpage content
 
 ### Proposed release
 
-  none
+- 0.2.0
+  - Add widget with quick toggles
+  - Add burn session
+  - Add recommendations hider and wide video
+  - Add search playlists hider
+  - Add radio / playlist stripping and autoplay off
+  - Add skip videos in a playlist
 
 ### Released
 
